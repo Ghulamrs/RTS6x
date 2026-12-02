@@ -24,6 +24,19 @@ void Exception::end()
     if (!e || --e->handlers > 0) return;
     caught_ = e->nextCaught;
     if (e->rethrown) return;
+    release(e);
+}
+
+// The handling is over, or an exception_ptr has gone: one holder less. A dependent exception gives up its own
+// header and its hold on the primary.
+void Exception::release(Exception *e)
+{
+    if (e->primary) {
+        Exception *primary = e->primary;
+        free(e);
+        e = primary;
+    }
+    if (--e->references > 0) return;
     if (e->destroy) e->destroy(e->object());
     free(e);
 }

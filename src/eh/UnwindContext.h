@@ -19,6 +19,8 @@ public:
 
     // The registers set, then a branch to target with A4 = exception; never returns.
     void install(unsigned target, void *exception) const;
+    // The same, with B3 = returnTo: target is entered as a function its caller called; never returns here.
+    void call(unsigned target, void *exception, unsigned returnTo) const;
 
 private:
     unsigned words_[Count];
@@ -27,5 +29,6 @@ private:
 }  // namespace rts6x
 
 extern "C" void __rts6x_unwind_install(const rts6x::UnwindContext *context, void *exception, unsigned target);
+extern "C" void __rts6x_unwind_call(const rts6x::UnwindContext *context, void *exception, unsigned target, unsigned returnTo);
 
 #endif

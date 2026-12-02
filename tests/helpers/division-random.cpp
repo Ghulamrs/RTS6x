@@ -1,6 +1,8 @@
 // Spec: none - __c6xabi_divd and __c6xabi_divf against the host's IEEE 754 division, bit for bit:
 // random bit patterns, normal operands at every exponent distance, results at the edges of the
 // normal range, and quotients built to lie next to a representable value or a halfway point.
+// Division flushes as the C674x does (rts6x 1.8): a subnormal operand reads as a zero of its sign and a
+// subnormal quotient is written as one - the expected checksums are the host's division with that flushing.
 #include <stdio.h>
 
 #ifndef ROUNDS

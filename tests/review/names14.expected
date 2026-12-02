@@ -1,0 +1,17 @@
+llabs: 9000000000 7
+strncat: abcd abcdxy abcdxy
+strxfrm: 7 col|35 3 abc 7
+wcslen: 5 0
+mbstowcs: 4 119 101 0 2 81 5
+mbtowc: 1 122 0 -1 0
+wctomb: 1 k -1 0
+wcstombs: 5 hello 3 hel# 5 -1
+nexttoward: 1 1 1
+imax: 5000000000 -3 -1 -123456789012 x 18446744073709551615 1
+vsscanf: 3 12 34 tail
+tmpnam: 1 1 1 1
+setvbuf: 0 0 1
+fgetpos: 0 3 0 3
+at_quick_exit: 0 0 0
+quick: 1 2 3
+exit 5

@@ -54,13 +54,15 @@ public:
     unsigned pad() const { return UnwindEntry::prel31(padAt_); }
     // A catch's type: CatchAll, Terminate, or the type_info's address.
     unsigned type() const { return type_; }
-    // A specification's count of types allowed.
+    // A specification's count of types allowed, and each of them as a catch's type is written; where the
+    // list lies, for __cxa_call_unexpected, which reads it again for what the unexpected handler throws.
     unsigned allowed() const { return count_; }
+    const unsigned *list() const { return reinterpret_cast<const unsigned *>(listAt_); }
     unsigned next() const { return next_; }
 
 private:
     Kind kind_;
-    unsigned begin_, end_, padAt_, type_, count_, next_;
+    unsigned begin_, end_, padAt_, type_, count_, next_, listAt_;
 };
 
 }  // namespace rts6x

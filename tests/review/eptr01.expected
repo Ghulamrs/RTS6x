@@ -1,0 +1,15 @@
+in the first handler: made 1 copied 0 destroyed 0
+after it, a pointer held: made 1 copied 0 destroyed 0
+same object 1
+same object 1, v 2
+equal 1
+another: equal 0
+the other handled: made 2 copied 0 destroyed 1
+twice 1
+no pointer, two handlers: made 2 copied 0 destroyed 1
+no pointer, one handler: made 2 copied 0 destroyed 1
+no pointer, no handler: made 2 copied 0 destroyed 2
+make_exception_ptr: made 3 copied 2 destroyed 4
+throw; same object 1
+at the end: made 3 copied 2 destroyed 5
+exit 0

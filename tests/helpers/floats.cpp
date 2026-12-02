@@ -1,6 +1,8 @@
 // Spec: none - the floating helpers against the host's IEEE 754 arithmetic: division of doubles
 // and floats over edge values and pseudo-random bit patterns (subnormals, infinities and NaNs
 // among them), in-range conversions with 64-bit integers, trunc and round; results as checksums.
+// Division flushes as the C674x does (rts6x 1.8): a subnormal operand reads as a zero of its sign and a
+// subnormal quotient is written as one - the expected checksums are the host's division with that flushing.
 #include <stdio.h>
 #include <math.h>
 

@@ -18,6 +18,9 @@ public:
     // atan y as a double-double for 0 <= y.hi <= 1 + 2^-20, error about 2^-64 relative.
     static DoubleDouble kernel(const DoubleDouble &y);
 
+    // FloatMath::arcTangent reads atan(j/16) from the table.
+    friend class FloatMath;
+
 private:
     // atan2 for every other pair: the zeros, infinities and NaNs, and exponents far apart.
     static double edge(double y, double x);

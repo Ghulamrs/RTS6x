@@ -9,4 +9,9 @@ void UnwindContext::install(unsigned target, void *exception) const
     __rts6x_unwind_install(this, exception, target);
 }
 
+void UnwindContext::call(unsigned target, void *exception, unsigned returnTo) const
+{
+    __rts6x_unwind_call(this, exception, target, returnTo);
+}
+
 }  // namespace rts6x
