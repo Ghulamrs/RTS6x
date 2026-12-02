@@ -1,8 +1,17 @@
 // Spec: ISO C 7.23.3.5/3-7 - a A b B c C d D e F g G h H I j m M n p r R S t T u U V w W x X y Y z
 // Z %, in the "C" locale: English names, %c as "%a %b %e %H:%M:%S %Y", %x as %m/%d/%y, %X as %T.
+// On Windows (grt, toolchain\Windows\RT) the Microsoft runtime's "C" locale writes %c the same way, the
+// day padded with a space ("Thu Jan  4 12:00:00 2024", measured on the UCRT 2026-11-05; an earlier
+// reading had it as two digits), and %z and %Z the time zone Windows is set to - struct tm has no zone
+// of its own there.
 
 #include "TimeFormatter.h"
 #include "Calendar.h"
+
+#if defined(_WIN32)
+extern "C" const char *__grt_zone_name(int isdst);
+extern "C" long __grt_zone_minutes(int isdst);
+#endif
 
 namespace rts6x {
 
@@ -100,8 +109,19 @@ void TimeFormatter::conversion(char c, const tm *fields)
     case 'W': number((fields->tm_yday + 7 - (wday + 6) % 7) / 7, 2, '0'); break;
     case 'y': number(year % 100 < 0 ? year % 100 + 100 : year % 100, 2, '0'); break;
     case 'Y': number(year, 1, '0'); break;
+#if defined(_WIN32)
+    case 'z': {
+        long east = __grt_zone_minutes(fields->tm_isdst);
+        put(east < 0 ? '-' : '+');
+        if (east < 0) east = -east;
+        number(east / 60 * 100 + east % 60, 4, '0');
+        break;
+    }
+    case 'Z': put(__grt_zone_name(fields->tm_isdst)); break;
+#else
     case 'z': put('+'); number(0, 4, '0'); break;
     case 'Z': put(fields->tm_zone ? fields->tm_zone : ""); break;
+#endif
     case '%': put('%'); break;
     default: put('%'); put(c); break;
     }

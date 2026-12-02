@@ -14,6 +14,7 @@ namespace rts6x {
 Exception *Exception::caught_;
 Exception *Exception::cleaning_;
 int Exception::uncaught_;
+Exception *Exception::raised_;
 
 bool Exception::search(unsigned pc, const UnwindContext &context)
 {
@@ -27,8 +28,17 @@ bool Exception::search(unsigned pc, const UnwindContext &context)
             if (!d.holds(p)) continue;
             bool barrier = false;
             if (d.kind() == ScopeDescriptor::Specification) {
-                // Only a row allowing nothing - noexcept, throw() - exists: cpp11 refuses throw(T) (ANALYSIS 4).
-                barrier = (d.allowed() & 0x7fffffffu) == 0;
+                // The barrier is a list that does not take this exception: one that allows nothing - throw() -
+                // or one none of whose types matches ([except.spec]/8). Until 1.5 a list with types in it was
+                // passed by, whatever was thrown, and std::unexpected was never called for it.
+                const unsigned listed = d.allowed() & 0x7fffffffu;
+                barrier = true;
+                for (unsigned i = 0; i < listed && barrier; i++)
+                    if (matches(d.list()[i])) barrier = false;
+                if (barrier) {
+                    specCount = listed;
+                    specList = d.list();
+                }
             } else if (d.kind() == ScopeDescriptor::Catch) {
                 if (d.type() == ScopeDescriptor::Terminate) Handlers::terminate();
                 adjusted = object();
@@ -61,7 +71,16 @@ void Exception::unwind(unsigned pc, UnwindContext &context)
                 context.install(d.pad(), this);
             }
             if (context.frame() == barrierFrame && at == barrierDescriptor) {
-                if (d.kind() == ScopeDescriptor::Specification) __cxa_call_unexpected(object());
+                if (d.kind() == ScopeDescriptor::Specification) {
+                    // **The function is left as its return would leave it, and __cxa_call_unexpected entered as
+                    // if the function's caller had called it** - with the return address the function had. The
+                    // function's own objects are destroyed by now (the cleanups above), and what the unexpected
+                    // handler throws is then looked for "at the call of the function" ([except.unexpected]/2):
+                    // from the caller, the function's frame and its cleanups not met a second time.
+                    unsigned back = p;
+                    if (!entry.unwind(context, back)) Handlers::terminate();
+                    context.call(reinterpret_cast<unsigned>(&__cxa_call_unexpected), this, back);
+                }
                 context.install(d.pad(), this);
             }
         }
@@ -93,7 +112,10 @@ extern "C" void __rts6x_throw(void *object, const void *type, void (*destroy)(vo
     e->destroy = destroy;
     e->handlers = 0;
     e->rethrown = false;
+    e->references = 1;          // the throw's own hold, let go when the last handler ends
+    e->primary = 0;
     rts6x::Exception::uncaught_++;
+    rts6x::Exception::raised_ = e;
     e->raise(*context);
 }
 
@@ -103,6 +125,7 @@ extern "C" void __rts6x_rethrow(rts6x::UnwindContext *context)
     if (!e) rts6x::Handlers::terminate();
     e->rethrown = true;
     rts6x::Exception::uncaught_++;
+    rts6x::Exception::raised_ = e;
     e->raise(*context);
 }
 

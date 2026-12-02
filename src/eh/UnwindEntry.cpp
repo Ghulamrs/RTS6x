@@ -92,8 +92,10 @@ bool ScopeDescriptor::read(unsigned at, const UnwindEntry &entry)
     padAt_ = 0;
     type_ = 0;
     count_ = 0;
+    listAt_ = 0;
     if (kind_ == Specification) {
         count_ = word(at + 4 + w);
+        listAt_ = at + 8 + w;
         next_ = at + 8 + w + 4 * (count_ & 0x7fffffffu) + ((count_ & 0x80000000u) ? 4 : 0);
         return true;
     }
