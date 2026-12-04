@@ -15,3 +15,4 @@ toolchain/TI/RTS6x/tests/review/mapstring.cpp
 toolchain/Compilers/C++Optimize/tests/conformance/pos/p167/p167/wl04_an_int_made_double_after_a_byte_is_loaded.cpp
 toolchain/TI/RTS6x/tests/review/names14.cpp
 toolchain/TI/RTS6x/tests/review/eptr01.cpp
+toolchain/TI/RTS6x/tests/review/floatmath.cpp

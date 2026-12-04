@@ -9,7 +9,7 @@ twice 1
 no pointer, two handlers: made 2 copied 0 destroyed 1
 no pointer, one handler: made 2 copied 0 destroyed 1
 no pointer, no handler: made 2 copied 0 destroyed 2
-make_exception_ptr: made 3 copied 2 destroyed 4
+make_exception_ptr: made 3 copied 1 destroyed 3
 throw; same object 1
-at the end: made 3 copied 2 destroyed 5
+at the end: made 3 copied 1 destroyed 4
 exit 0
