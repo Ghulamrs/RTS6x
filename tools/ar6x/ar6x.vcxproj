@@ -2,7 +2,7 @@
 <!--
   ar6x - RTS6x's archiver (tools\ar6x\ar6x.cpp), the program rts6x packs its libraries with. A project of its own
   (RTS6x's build.cmd compiled it inline with cl): built before rts6x in the solution, into build\<Configuration>\
-  here - a build tool, not one of the programs beside GRIDE.exe. Flags as build.cmd's: C++14, /W4 /WX, /EHsc.
+  here, and copied beside GRIDE.exe (see the end of this file). Flags as build.cmd's: C++14, /W4 /WX, /EHsc.
 -->
 <Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
@@ -80,4 +80,10 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- Since compile 1.10 (2026-12-09) ar6x is also one of the programs beside GRIDE.exe: a C6747 library project -
+       a CCS 3.x .pjt of ProjectType=Library among them - is packed by it. rts6x still takes it from build\ here; a
+       solution's build copies it into the solution's output, where lnk6x is. -->
+  <Target Name="Ar6xBesideTheTools" AfterTargets="Build" Condition="'$(SolutionDir)' != '' And '$(SolutionDir)' != '*Undefined*'">
+    <Copy SourceFiles="$(OutDir)ar6x.exe" DestinationFolder="$(SolutionDir)$(Platform)\$(Configuration)\" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

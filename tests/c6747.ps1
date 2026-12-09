@@ -22,7 +22,7 @@ New-Item -ItemType Directory $work | Out-Null
   'SECTIONS', '{', '    .text        > RAM', '    .const       > RAM', '    .data        > RAM', '    .bss         > RAM',
   '    .far         > RAM', '    .fardata     > RAM', '    .neardata    > RAM', '    .rodata      > RAM', '    .cinit       > RAM',
   '    .init_array  > RAM', '    .switch      > RAM', '    .cio         > RAM', '    .stack       > RAM', '    .sysmem      > RAM',
-  '    .vm6747.eh   > RAM', '}') | Set-Content -Encoding ASCII (Join-Path $work 'ti-link.cmd')
+  '    .vm6747.eh   > RAM', '    .c6xabi.exidx > RAM', '    .c6xabi.extab > RAM', '}') | Set-Content -Encoding ASCII (Join-Path $work 'ti-link.cmd')
 
 function Tool([string]$tool, [string[]]$a) {
     $o = & (Join-Path $Bin "$tool.exe") @a 2>&1
