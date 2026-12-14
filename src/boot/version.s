@@ -6,8 +6,8 @@
 	.global	__printf6x_version
 	.sect	".const"
 __rts6x_version:
-	.string	"RTS6x 1.10 - TMS320C6747 run-time support library"
+	.string	"RTS6x 1.11 - TMS320C6747 run-time support library"
 	.byte	0
 __printf6x_version:
-	.string	"printf6x 1.10 - RTS6x's formatted output library"
+	.string	"printf6x 1.11 - RTS6x's formatted output library"
 	.byte	0
