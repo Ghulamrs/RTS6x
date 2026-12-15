@@ -1,7 +1,7 @@
 ©2026 G. R. Akhtar - RTS6x 1.11, a TMS320C6747 run-time support library
-Release seal, version 1.11, sealed 14-12-2026
+Release seal, version 1.11, sealed 15-12-2026
 Written by tools/seal; check it with `tools/seal check`.
-CRC32  size  file - 580 files, seal 1DC6D002
+CRC32  size  file - 581 files, seal 3BFE1EF3
 ------------------------------------------------------------------
 D357B9A5      1528  src/boot/Decompressor.cpp
 9AAA9186      1287  src/boot/Decompressor.h
@@ -369,6 +369,7 @@ B15095A6       386  src/misc/__c6xabi_abort_msg.cpp
 264DEF10       179  src/misc/_getpid.cpp
 ED9B2DB8       448  src/misc/_putenv.cpp
 3DA9F206       579  src/misc/getenv.cpp
+3B2C7344      1252  src/misc/interrupts.cpp
 BCFC6062       289  src/misc/raise.cpp
 50B170DC      1043  src/misc/setjmp.s
 C6324228       339  src/misc/signal.cpp
@@ -584,4 +585,4 @@ E925D82B       191  src/time/difftime.cpp
 A6A1B70E       282  src/time/time.cpp
 AA71F224     12012  tools/ar6x/ar6x.cpp
 ------------------------------------------------------------------
-Sealed on 14-12-2026
+Sealed on 15-12-2026

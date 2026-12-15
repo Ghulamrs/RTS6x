@@ -16,3 +16,5 @@ toolchain/Compilers/C++Optimize/tests/conformance/pos/p167/p167/wl04_an_int_made
 toolchain/TI/RTS6x/tests/review/names14.cpp
 toolchain/TI/RTS6x/tests/review/eptr01.cpp
 toolchain/TI/RTS6x/tests/review/floatmath.cpp
+toolchain/TI/RTS6x/tests/review/interrupts.c
+toolchain/TI/RTS6x/tests/review/interrupts_cpp.cpp
