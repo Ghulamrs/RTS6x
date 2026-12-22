@@ -23,7 +23,10 @@ __rts6x_bounds:
 	.word	__TI_Handler_Table_Base
 	.word	__TI_INITARRAY_Base
 	.word	__TI_INITARRAY_Limit
-	.text
+; _c_int00 is in a section of its own, .text:_c_int00, as it is in TI's runtime (rts6740_elf.lib): a linker command
+; file pins the reset entry with `.text:_c_int00 > 0xC1000000` (or > a range), and in plain .text that line had
+; nothing to place (the user, 2026-12-22). Not named, the section joins .text as before. __rts6x_halt stays with it.
+	.sect	".text:_c_int00"
 _c_int00:
 	MVKL	__TI_STACK_END, B15
 	MVKH	__TI_STACK_END, B15

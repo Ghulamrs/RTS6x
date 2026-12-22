@@ -39,4 +39,28 @@ void Decompressor::rle24(const unsigned char *source, unsigned char *destination
     }
 }
 
+// A flag byte for the eight items after it, lowest bit first. 1: a byte as it is. 0: two bytes - twelve
+// bits of how far back less one, four of the length less three; a length field of 15 is 18 and more,
+// the rest in one byte, or two when the first has 0x80. A distance field of 4095 ends the stream.
+void Decompressor::lzss(const unsigned char *source, unsigned char *destination)
+{
+    for (;;) {
+        unsigned flags = *source++;
+        for (int item = 0; item < 8; item++, flags >>= 1) {
+            if (flags & 1) { *destination++ = *source++; continue; }
+            unsigned offset = (source[0] << 4) | (source[1] >> 4);
+            unsigned length = (source[1] & 15) + 3;
+            source += 2;
+            if (offset == 4095) return;
+            if (length == 18) {
+                unsigned more = *source++;
+                if (more & 0x80) more = (more & 0x7F) | (*source++ << 7);
+                length += more;
+            }
+            const unsigned char *from = destination - offset - 1;
+            for (unsigned i = 0; i < length; i++) *destination++ = *from++;
+        }
+    }
+}
+
 }  // namespace rts6x

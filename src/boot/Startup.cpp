@@ -36,7 +36,7 @@ int Startup::arguments(char **&vector)
 
 void Startup::run()
 {
-    initialiseData();
+    initialiseData(); copyBootTable();   // table(BINIT)'s sections to where they run, before any constructor
     construct();
     char **argv;
     int argc = arguments(argv);

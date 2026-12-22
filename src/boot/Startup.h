@@ -10,6 +10,9 @@ extern "C" {
 // the absolute address -1 when the link gave none (--args=N lays them out).
 extern const unsigned char *const __rts6x_bounds[5];
 extern char __c_args__[];
+// table(BINIT): the boot copy table, or the absolute address -1 when the command file asked for none.
+extern char __binit__[];
+void copy_in(const void *table);
 int main(int argc, char **argv);
 void __rts6x_start(void);
 }
@@ -28,6 +31,8 @@ private:
     typedef void (*Constructor)(void);
 
     static void initialiseData();
+    // The sections the command file gave table(BINIT) are copied to where they run (copy_in.cpp).
+    static void copyBootTable() { if (__binit__ != reinterpret_cast<char *>(-1)) copy_in(__binit__); }
     static void construct();
     // argc, and argv in `vector`: .args when the link laid it out, else none at all.
     static int arguments(char **&vector);

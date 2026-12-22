@@ -1,17 +1,19 @@
-©2026 G. R. Akhtar - RTS6x 1.12, a TMS320C6747 run-time support library
-Release seal, version 1.12, sealed 16-12-2026
+©2026 G. R. Akhtar - RTS6x 1.13, a TMS320C6747 run-time support library
+Release seal, version 1.13, sealed 22-12-2026
 Written by tools/seal; check it with `tools/seal check`.
-CRC32  size  file - 589 files, seal 647FBD28
+CRC32  size  file - 591 files, seal 28C373D4
 ------------------------------------------------------------------
-D357B9A5      1528  src/boot/Decompressor.cpp
-9AAA9186      1287  src/boot/Decompressor.h
-A2789C65      1677  src/boot/Startup.cpp
-F6B4D38C      1524  src/boot/Startup.h
+E390A1AD      2637  src/boot/Decompressor.cpp
+D0E2674E      1471  src/boot/Decompressor.h
+8D2FE10B      1765  src/boot/Startup.cpp
+97C1CF65      1887  src/boot/Startup.h
+DD8F4BF9       318  src/boot/__TI_decompress_lzss.cpp
 8D644F76       284  src/boot/__TI_decompress_none.cpp
 53A08E3E       287  src/boot/__TI_decompress_rle24.cpp
 958C983C       272  src/boot/__TI_zero_init.cpp
-0AE90279      1195  src/boot/boot.s
-E19098D3       677  src/boot/version.s
+70EB32B7      1557  src/boot/boot.s
+81E24EB8      1595  src/boot/copy_in.cpp
+E531976F       677  src/boot/version.s
 764FB7AB      1298  src/ctype/CharacterClass.h
 DF0AF9E7       188  src/ctype/isalnum.cpp
 A59B9093       188  src/ctype/isalpha.cpp
@@ -593,4 +595,4 @@ E925D82B       191  src/time/difftime.cpp
 A6A1B70E       282  src/time/time.cpp
 AA71F224     12012  tools/ar6x/ar6x.cpp
 ------------------------------------------------------------------
-Sealed on 16-12-2026
+Sealed on 22-12-2026
