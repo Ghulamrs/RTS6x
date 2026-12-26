@@ -21,7 +21,8 @@ TypeInfo::Kind TypeInfo::kind() const
 
 bool TypeInfo::sameAs(const TypeInfo &other) const
 {
-    return words_ == other.words_ || strcmp(name(), other.name()) == 0;
+    // '*' in front of the name: a type of one file's own, an unnamed namespace's, which no other file's is.
+    return words_ == other.words_ || (name()[0] != '*' && strcmp(name(), other.name()) == 0);
 }
 
 int TypeInfo::baseCount() const
