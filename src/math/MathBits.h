@@ -18,6 +18,51 @@ public:
     static unsigned high(double d) { union { double d; unsigned w[2]; } x; x.d = d; return x.w[1]; }
     static unsigned low(double d) { union { double d; unsigned w[2]; } x; x.d = d; return x.w[0]; }
     static double fromWords(unsigned hi, unsigned lo) { union { double d; unsigned w[2]; } x; x.w[1] = hi; x.w[0] = lo; return x.d; }
+    // v with another high word, and v without the bits of its low word that keep leaves out. A processor
+    // that forwards a store to a load only whole stalls on a half written, so elsewhere all 64 bits move.
+    static double withHigh(double v, unsigned hi)
+    {
+#if defined(__TMS320C6X__)
+        union { double d; unsigned w[2]; } x;
+        x.d = v;
+        x.w[1] = hi;
+        return x.d;
+#else
+        union { double d; unsigned long long u; } x;
+        x.d = v;
+        x.u = (x.u & 0xFFFFFFFFull) | (unsigned long long)hi << 32;
+        return x.d;
+#endif
+    }
+    static double cut(double v, unsigned keep)
+    {
+#if defined(__TMS320C6X__)
+        union { double d; unsigned w[2]; } x;
+        x.d = v;
+        x.w[0] &= keep;
+        return x.d;
+#else
+        union { double d; unsigned long long u; } x;
+        x.d = v;
+        x.u &= 0xFFFFFFFF00000000ull | keep;
+        return x.d;
+#endif
+    }
+    // v negated where sign is 0x80000000, itself where it is 0.
+    static double signedBy(double v, unsigned sign)
+    {
+#if defined(__TMS320C6X__)
+        union { double d; unsigned w[2]; } x;
+        x.d = v;
+        x.w[1] ^= sign;
+        return x.d;
+#else
+        union { double d; unsigned long long u; } x;
+        x.d = v;
+        x.u ^= (unsigned long long)sign << 32;
+        return x.d;
+#endif
+    }
     // v * 2^k for a normal v whose product is normal: k added to the exponent field.
     static double scaled(double v, int k)
     {

@@ -25,6 +25,8 @@ private:
     static double evaluate(double x, int shift);
     // The same by ArgumentReduction and the double-double kernels, for every finite x.
     static double slow(double x, int shift);
+    // tan x for every finite x not tiny, by ArgumentReduction and the double-double kernels.
+    static double tangentSlow(double x);
     // r split as a + t: returns j with a = j/64, t a double-double, |t| <= 1/128; r taken as |r|.
     static int split(const DoubleDouble &r, DoubleDouble &t);
 

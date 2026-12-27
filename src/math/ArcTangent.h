@@ -1,6 +1,7 @@
 // Spec: ISO C 7.12.4.1 acos, 7.12.4.2 asin, 7.12.4.3 atan, 7.12.4.4 atan2, F.9.1.1-F.9.1.4. One
 // kernel: atan y = atan c + atan((y - c)/(1 + y c)) with c = j/16 from a table (the addition
-// formula for the arctangent), the rest by its Taylor series; every quotient a double-double.
+// formula for the arctangent), the rest by its Taylor series; every quotient a double-double. asin
+// and acos by a polynomial in x^2 to 1/2, above it from the half angle.
 #ifndef RTS6X_ARC_TANGENT_H
 #define RTS6X_ARC_TANGENT_H
 
@@ -24,8 +25,13 @@ public:
 private:
     // atan2 for every other pair: the zeros, infinities and NaNs, and exponents far apart.
     static double edge(double y, double x);
-    // sqrt(1 - a^2) as a double-double, 0 <= a < 1.
-    static DoubleDouble cosineOf(double a);
+    // atan(n/d), 0 < n <= d and 1 <= d < 2, n/d >= 2^-61; or, k + it, k - it where asked, k a constant
+    // kh + kl not below the angle.
+    static double ofRatio(double n, double d, double kh, double kl, int subtract);
+    // (asin a - a)/a^3 as a polynomial in z = a^2 <= 1/4.
+    static double arcSeries(double z);
+    // asin(sqrt z), 0 < z <= 1/4: the root returned, the rest of the angle in lo.
+    static double halfAngle(double z, double &lo);
     static DoubleDouble halfPi();
     static DoubleDouble pi();
 
