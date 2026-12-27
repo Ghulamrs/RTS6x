@@ -8,6 +8,9 @@ namespace rts6x {
 class Exponential {
 public:
     static double natural(double x);    // exp
+
+private:
+    static double special(double x);    // the same for |x| outside [2^-54, 704)
 };
 
 }  // namespace rts6x

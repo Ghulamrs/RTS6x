@@ -1,37 +1,22 @@
 // Spec: ISO C 7.12.4.7 tan and F.9.1.7: tan(+-0) is +-0, tan(+-inf) a domain error. |x| = n pi/256 + t
 // as in TrigonometricEvaluate.cpp, sin and cos of it from the table's row each as a head and a rest,
 // and their quotient (-cos/sin in the odd quadrants) by a near reciprocal and one correction.
+// On the C674x TrigonometricTangent.s does this; there it is the reference (make reference).
+#if defined(RTS6X_REFERENCE) || !defined(__TMS320C6X__)
 
 #include "Trigonometric.h"
-#include "ArgumentReduction.h"
 #include "MathBits.h"
 #include "MathConstants.h"
-#include "MathError.h"
 #include "NewtonIteration.h"
 
 namespace rts6x {
-
-double Trigonometric::tangentSlow(double x)
-{
-    DoubleDouble r;
-    int q = ArgumentReduction::reduce(x, r);
-    DoubleDouble s = sineKernel(r), c = cosineKernel(r);
-    if (q & 1) return -c.over(s).value();
-    return s.over(c).value();
-}
 
 double Trigonometric::tangent(double x)
 {
     union { double d; unsigned w[2]; } v;
     v.d = x;
     unsigned hx = v.w[1], ax = hx & 0x7FFFFFFFu;
-    if (ax - 0x3E400000u >= 0x02800000u) {
-        unsigned long long u = MathBits::of(x);
-        if (MathBits::isNaN(u)) return x;
-        if (MathBits::isInfinite(u)) return MathError::domain();
-        if (ax < 0x3E400000u) return x;
-        return tangentSlow(x);
-    }
+    if (ax - 0x3E400000u >= 0x02800000u) return tangentSpecial(x);
     double t = MathBits::signedBy(x, hx & 0x80000000u);
     v.d = t * MathConstants::twoFiftySixByPi + 6755399441055744.0;
     int n = (int)v.w[0];
@@ -45,7 +30,7 @@ double Trigonometric::tangent(double x)
     // t itself is the answer or its reciprocal (j = 0): where it is tiny its rest is not enough.
     if (j == 0) {
         v.d = t;
-        if ((v.w[1] & 0x7FFFFFFFu) < 0x3DA00000u) return tangentSlow(x);
+        if ((v.w[1] & 0x7FFFFFFFu) < 0x3DA00000u) return tangentSpecial(x);
     }
     const double *f = rows_ + 4 * j;
     double sine = f[0], cosine = f[2];
@@ -76,3 +61,5 @@ double Trigonometric::tangent(double x)
 }
 
 }  // namespace rts6x
+
+#endif

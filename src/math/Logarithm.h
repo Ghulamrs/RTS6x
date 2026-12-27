@@ -22,6 +22,8 @@ public:
     friend class FloatMath;
 
 private:
+    // log of an x not positive, normal and finite.
+    static double naturalSpecial(double x);
     // True with result set for a zero (pole: ERANGE, -inf), x < 0 (EDOM), +inf or a NaN.
     static bool special(double x, double &result);
 

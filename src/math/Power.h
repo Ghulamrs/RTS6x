@@ -13,6 +13,8 @@ public:
 
 private:
     enum Parity { NotInteger, Odd, Even };
+    // The same with no assumption about x, y or the result.
+    static double special(double x, double y);
     static Parity parity(unsigned long long y);
     // x^y negated if asked, for x > 0 and y with no special value left: x, y finite, neither zero.
     static double finite(double x, double y, bool negative);

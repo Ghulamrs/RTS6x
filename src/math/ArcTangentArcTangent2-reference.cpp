@@ -1,4 +1,6 @@
 // Spec: ISO C 7.12.4.4 atan2 - the smaller magnitude over the larger, and the quadrant.
+// On the C674x ArcTangentArcTangent2.s does this; there it is the reference (make reference).
+#if defined(RTS6X_REFERENCE) || !defined(__TMS320C6X__)
 
 #include "ArcTangent.h"
 #include "MathBits.h"
@@ -33,3 +35,5 @@ double ArcTangent::arcTangent2(double y, double x)
 }
 
 }  // namespace rts6x
+
+#endif

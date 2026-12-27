@@ -23,6 +23,8 @@ public:
     friend class FloatMath;
 
 private:
+    // atan of an x outside [2^-27, 2^60).
+    static double arcTangentSpecial(double x);
     // atan2 for every other pair: the zeros, infinities and NaNs, and exponents far apart.
     static double edge(double y, double x);
     // atan(n/d), 0 < n <= d and 1 <= d < 2, n/d >= 2^-61; or, k + it, k - it where asked, k a constant

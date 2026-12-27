@@ -138,6 +138,18 @@ The rest, from the earlier measurement and on paths not rewritten: floor 113, mo
 frexp 472, log10 2072, sinh 3614, atan 3688, tanh 4193, tan 4742, asin 7422, acos 7621, sin of
 1e30 (Payne-Hanek) 14598, fmod(3e8, 0.3) 20898.
 
+Since 2026-12-27 sin, cos, tan, atan, atan2, exp, log and pow are assembly, each written by `tools/mathfast.py` from
+a graph of its reference's instructions (`X-reference.cpp`); a call, loop included, against the C++ before it and TI's:
+
+| | sin, cos | tan | atan | atan2 | exp | log | pow |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C++ | 595 | 1103 | 999 | 1079 | 457 | 593 | 1216 |
+| assembly | 185 | 287 | 219 | 222 | 181 | 159 | 323 |
+| TI 7.4.4 | 306 | 529 | 567 | 834 | 517 | 655 | 1029 |
+
+An answer differs from the reference's in about one of a thousand, by one unit in the last place. A new function wants
+a graph in `FUNCTIONS`, a reference, and a C++ function for the arguments the graph leaves.
+
 What cpp11 -O2 does with this code, measured, and why the kernels are written as they are: it
 inlines none of `DoubleDouble`'s members (each sum and product a call returning through memory),
 so the fast paths use plain `double`s; it keeps four doubles in saved registers and spills the
