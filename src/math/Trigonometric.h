@@ -23,6 +23,8 @@ public:
 private:
     // sin x (shift 0) or cos x (shift 1): below 2^13 by pi/256 and a table, in plain doubles.
     static double evaluate(double x, int shift);
+    // The same where that has no answer, for every x.
+    static double special(double x, int shift);
     // The same by ArgumentReduction and the double-double kernels, for every finite x.
     static double slow(double x, int shift);
     // tan x for every finite x not tiny, by ArgumentReduction and the double-double kernels.

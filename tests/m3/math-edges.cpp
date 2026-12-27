@@ -1,6 +1,7 @@
-// Spec: ISO C 7.12.4 and 7.12.10.1 - tan, atan, asin, acos, atan2 and fmod where their method changes: either side
-// of the odd multiples of pi/2, of 1/2, of 1, of a table's middle, of fmod's 2^20. Each row the function, its
-// arguments and the nearest double, computed apart in 113 bits: fmod exactly that, the others within an ulp.
+// Spec: ISO C 7.12.4 and 7.12.10.1 - tan, atan, asin, acos, atan2, fmod, sin and cos where their method
+// changes: either side of the odd multiples of pi/2, of 1/2, of 1, of a table's middle, of fmod's 2^20, and the
+// ends of what sin and cos do themselves. Each row the function, its arguments and the nearest double, computed
+// apart in 113 bits: fmod exactly that, the others within an ulp.
 #include <math.h>
 #include <stdio.h>
 
@@ -92,13 +93,71 @@ static const struct { int function; unsigned long long x, y, want; } rows[] = {
     { 5, 0x000730D67819E8D2ull, 0x00022840573AF90Cull, 0x0000B8157268FDAEull },
     { 5, 0xBFF0000000000000ull, 0x3FF0000000000000ull, 0x8000000000000000ull },
     { 5, 0x3FB999999999999Aull, 0x4008000000000000ull, 0x3FB999999999999Aull },
+    { 6, 0x3F78FC504816F007ull, 0x0000000000000000ull, 0x3F78FC46206CD880ull },
+    { 6, 0xBF79652BD3C36113ull, 0x0000000000000000ull, 0xBF7965212A23A2E6ull },
+    { 6, 0x3FE0000000000000ull, 0x0000000000000000ull, 0x3FDEAEE8744B05F0ull },
+    { 6, 0xBFE0000000000000ull, 0x0000000000000000ull, 0xBFDEAEE8744B05F0ull },
+    { 6, 0x4000000000000000ull, 0x0000000000000000ull, 0x3FED18F6EAD1B446ull },
+    { 6, 0xC000000000000000ull, 0x0000000000000000ull, 0xBFED18F6EAD1B446ull },
+    { 6, 0x4010000000000000ull, 0x0000000000000000ull, 0xBFE837B9DDDC1EAEull },
+    { 6, 0xC010000000000000ull, 0x0000000000000000ull, 0x3FE837B9DDDC1EAEull },
+    { 6, 0x4016000000000000ull, 0x0000000000000000ull, 0xBFE693C94E0AB057ull },
+    { 6, 0xC016000000000000ull, 0x0000000000000000ull, 0x3FE693C94E0AB057ull },
+    { 6, 0x3FF921FB54442D18ull, 0x0000000000000000ull, 0x3FF0000000000000ull },
+    { 6, 0xBFF921FB54442D18ull, 0x0000000000000000ull, 0xBFF0000000000000ull },
+    { 6, 0x400921FB54442D18ull, 0x0000000000000000ull, 0x3CA1A62633145C07ull },
+    { 6, 0xC00921FB54442D18ull, 0x0000000000000000ull, 0xBCA1A62633145C07ull },
+    { 6, 0x400921FB61B02665ull, 0x0000000000000000ull, 0xBE7AD7F29972CEC2ull },
+    { 6, 0x400921FBE7E7E36Bull, 0x0000000000000000ull, 0xBEB27476CA5728D5ull },
+    { 6, 0x401921FB5432FF0Cull, 0x0000000000000000ull, 0xBE112E0C469898CCull },
+    { 6, 0x4012D97C85E91E79ull, 0x0000000000000000ull, 0xBFEFFFFFFFFFFFD3ull },
+    { 6, 0x40BFFE21CDE473DAull, 0x0000000000000000ull, 0xBE45795C91403F75ull },
+    { 6, 0x3FF908D958EFE8EBull, 0x0000000000000000ull, 0x3FEFFFD8858E8A92ull },
+    { 6, 0x3FF93B1D4F987145ull, 0x0000000000000000ull, 0x3FEFFFD8858E8A92ull },
+    { 6, 0xC009156A569A0B01ull, 0x0000000000000000ull, 0xBF7921F0FE6701E6ull },
+    { 6, 0x40BFFFFFBE76C8B4ull, 0x0000000000000000ull, 0xBFEE9B5D7CAD256Bull },
+    { 6, 0x40C0000020C49BA6ull, 0x0000000000000000ull, 0xBFEE9691632CFF29ull },
+    { 6, 0xC0BFFFFFBE76C8B4ull, 0x0000000000000000ull, 0x3FEE9B5D7CAD256Bull },
+    { 6, 0x3E40000000000000ull, 0x0000000000000000ull, 0x3E40000000000000ull },
+    { 6, 0x3E3F000000000000ull, 0x0000000000000000ull, 0x3E3F000000000000ull },
+    { 6, 0x3EA0000000000000ull, 0x0000000000000000ull, 0x3E9FFFFFFFFFFEABull },
+    { 6, 0x4480F0CF064DD592ull, 0x0000000000000000ull, 0xBFEB453AB76BF397ull },
+    { 7, 0x3F78FC504816F007ull, 0x0000000000000000ull, 0x3FEFFFD8FB8C331Bull },
+    { 7, 0xBF79652BD3C36113ull, 0x0000000000000000ull, 0x3FEFFFD7B15FC6AFull },
+    { 7, 0x3FE0000000000000ull, 0x0000000000000000ull, 0x3FEC1528065B7D50ull },
+    { 7, 0xBFE0000000000000ull, 0x0000000000000000ull, 0x3FEC1528065B7D50ull },
+    { 7, 0x4000000000000000ull, 0x0000000000000000ull, 0xBFDAA22657537205ull },
+    { 7, 0xC000000000000000ull, 0x0000000000000000ull, 0xBFDAA22657537205ull },
+    { 7, 0x4010000000000000ull, 0x0000000000000000ull, 0xBFE4EAA606DB24C1ull },
+    { 7, 0xC010000000000000ull, 0x0000000000000000ull, 0xBFE4EAA606DB24C1ull },
+    { 7, 0x4016000000000000ull, 0x0000000000000000ull, 0x3FE6AD6C3C07D448ull },
+    { 7, 0xC016000000000000ull, 0x0000000000000000ull, 0x3FE6AD6C3C07D448ull },
+    { 7, 0x3FF921FB54442D18ull, 0x0000000000000000ull, 0x3C91A62633145C07ull },
+    { 7, 0xBFF921FB54442D18ull, 0x0000000000000000ull, 0x3C91A62633145C07ull },
+    { 7, 0x400921FB54442D18ull, 0x0000000000000000ull, 0xBFF0000000000000ull },
+    { 7, 0xC00921FB54442D18ull, 0x0000000000000000ull, 0xBFF0000000000000ull },
+    { 7, 0x400921FB61B02665ull, 0x0000000000000000ull, 0xBFEFFFFFFFFFFFD3ull },
+    { 7, 0x400921FBE7E7E36Bull, 0x0000000000000000ull, 0xBFEFFFFFFFFFEAB7ull },
+    { 7, 0x401921FB5432FF0Cull, 0x0000000000000000ull, 0x3FF0000000000000ull },
+    { 7, 0x4012D97C85E91E79ull, 0x0000000000000000ull, 0x3E7AD7F29B2C3629ull },
+    { 7, 0x40BFFE21CDE473DAull, 0x0000000000000000ull, 0xBFF0000000000000ull },
+    { 7, 0x3FF908D958EFE8EBull, 0x0000000000000000ull, 0x3F7921F0FE67009Full },
+    { 7, 0x3FF93B1D4F987145ull, 0x0000000000000000ull, 0xBF7921F0FE670012ull },
+    { 7, 0xC009156A569A0B01ull, 0x0000000000000000ull, 0xBFEFFFD8858E8A92ull },
+    { 7, 0x40BFFFFFBE76C8B4ull, 0x0000000000000000ull, 0x3FD2AD98B8C99FECull },
+    { 7, 0x40C0000020C49BA6ull, 0x0000000000000000ull, 0x3FD2CCEDAEA7FB0Bull },
+    { 7, 0xC0BFFFFFBE76C8B4ull, 0x0000000000000000ull, 0x3FD2AD98B8C99FECull },
+    { 7, 0x3E40000000000000ull, 0x0000000000000000ull, 0x3FF0000000000000ull },
+    { 7, 0x3E3F000000000000ull, 0x0000000000000000ull, 0x3FF0000000000000ull },
+    { 7, 0x3EA0000000000000ull, 0x0000000000000000ull, 0x3FEFFFFFFFFFFC00ull },
+    { 7, 0x4480F0CF064DD592ull, 0x0000000000000000ull, 0x3FE0BE2CEF01C8F4ull },
 };
 
 static double from(unsigned long long u) { union { unsigned long long u; double d; } b; b.u = u; return b.d; }
 
 int main()
 {
-    static const char *const names[] = { "tan", "atan", "asin", "acos", "atan2", "fmod" };
+    static const char *const names[] = { "tan", "atan", "asin", "acos", "atan2", "fmod", "sin", "cos" };
     int wrong = 0, count = sizeof rows / sizeof *rows;
     for (int i = 0; i < count; i++) {
         double x = from(rows[i].x), y = from(rows[i].y), got = 0;
@@ -108,7 +167,9 @@ int main()
         case 2: got = asin(x); break;
         case 3: got = acos(x); break;
         case 4: got = atan2(x, y); break;
-        default: got = fmod(x, y); break;
+        case 5: got = fmod(x, y); break;
+        case 6: got = sin(x); break;
+        default: got = cos(x); break;
         }
         union { double d; long long n; } b;
         b.d = got;
